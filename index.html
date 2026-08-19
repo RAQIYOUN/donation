@@ -203,6 +203,22 @@
 <script>
 var COINS = ["btc","eth","usdt","doge","ada","xrp","trx"];
 
+/* =====================================================================
+   آدرس‌های ولت خودتان را فقط اینجا وارد کنید (بین گیومه‌ها).
+   این آدرس‌ها در هر ۶ زبان صفحه یکسان نمایش داده می‌شوند.
+   تا زمانی که خالی بمانند ("")، متن راهنما به‌جایشان نشان داده می‌شود.
+   ===================================================================== */
+var ADDRESSES = {
+  btc:  "bc1qf2zjae99a6ejv26rlwfmgzqzt7grum7rdyt4j0",   // آدرس ولت بیت‌کوین
+  eth:  "0x53Ea5a268b62FaE4f88fe7483c7b63F6E587c70cTQ3xgiX9bLrF8FDPm2Mag2fEPtsMS1jDzy",   // آدرس ولت اتریوم
+  usdt: "TQ3xgiX9bLrF8FDPm2Mag2fEPtsMS1jDzy",   // آدرس ولت تتر (شبکه را هم در نظر بگیرید)
+  doge: "DMMnt73NqBCxpCUuYRzFxnqrGeFA2Zc92F",   // آدرس ولت دوج‌کوین
+  ada:  "addr1qxuy8edqnnxedzgtn03sjr09wy9429xuucjnxaeh2rlm3x6nqnrwehfzvggh36eds5wtgr9vyfktcnetj9gf60e2lmjqhval6z",   // آدرس ولت کاردانو
+  xrp:  "raUwQg8A7BkM2cYmDHXFAcfr7UTPZKozs7",   // آدرس ولت ریپل (به همراه Tag اگر لازم است)
+  trx:  "TQ3xgiX9bLrF8FDPm2Mag2fEPtsMS1jDzy"    // آدرس ولت ترون
+};
+/* ===================================================================== */
+
 /*
   The Qur'an verse (2:245) is shown identically, in Arabic, in every
   language mode, since the Arabic text of the Qur'an is not translated
@@ -223,7 +239,7 @@ var T = {
     copy:"نسخ", copied:"تم النسخ", network:"الشبكة",
     placeholder:function(c){return "أدخل عنوان محفظة "+c+" هنا";},
     names:{btc:"بيتكوين",eth:"إيثريوم",usdt:"تيثر",doge:"دوجكوين",ada:"كاردانو",xrp:"ريبل",trx:"ترون"},
-    nets:{btc:"شبكة Bitcoin",eth:"شبكة Ethereum (ERC-20)",usdt:"حدد الشبكة (TRC20 / ERC20)",doge:"شبكة Dogecoin",ada:"شبكة Cardano",xrp:"شبكة XRP Ledger (لا تنسَ الـ Tag)",trx:"شبكة Tron (TRC20)"}
+    nets:{btc:"شبكة Bitcoin",eth:"شبكة Ethereum",usdt:"حدد الشبكة (TRC20)",doge:"شبكة Dogecoin",ada:"شبكة Cardano",xrp:"شبكة XRP Ledger",trx:"شبكة Tron (TRC20)"}
   },
   en:{ dir:"ltr", label:"English", title:"Charitable Donations Fund",
     verseTranslation:"\u201CWho will lend Allah a goodly loan, so that He may multiply it for them many times over?\u201D \u2014 Qur\u2019an, Surah Al-Baqarah 2:245",
@@ -237,7 +253,7 @@ var T = {
     copy:"Copy", copied:"Copied", network:"Network",
     placeholder:function(c){return "Enter your "+c+" wallet address here";},
     names:{btc:"Bitcoin",eth:"Ethereum",usdt:"Tether",doge:"Dogecoin",ada:"Cardano",xrp:"Ripple (XRP)",trx:"Tron"},
-    nets:{btc:"Bitcoin network",eth:"Ethereum network (ERC-20)",usdt:"Specify network (TRC20 / ERC20)",doge:"Dogecoin network",ada:"Cardano network",xrp:"XRP Ledger network (don\u2019t forget the tag)",trx:"Tron network (TRC20)"}
+    nets:{btc:"Bitcoin network",eth:"Ethereum network",usdt:"Specify network (TRC20)",doge:"Dogecoin network",ada:"Cardano network",xrp:"XRP Ledger network",trx:"Tron network (TRC20)"}
   },
   ru:{ dir:"ltr", label:"Русский", title:"Фонд благотворительных пожертвований",
     verseTranslation:"\u00ABКто одолжит Аллаху хороший заём, чтобы Он умножил его для него многократно?\u00BB \u2014 Коран, сура аль-Бакара, 2:245",
@@ -251,7 +267,7 @@ var T = {
     copy:"Копировать", copied:"Скопировано", network:"Сеть",
     placeholder:function(c){return "Введите адрес кошелька "+c+" здесь";},
     names:{btc:"Биткоин",eth:"Эфириум",usdt:"Tether",doge:"Догкоин",ada:"Кардано",xrp:"Рипл",trx:"Трон"},
-    nets:{btc:"Сеть Bitcoin",eth:"Сеть Ethereum (ERC-20)",usdt:"Укажите сеть (TRC20 / ERC20)",doge:"Сеть Dogecoin",ada:"Сеть Cardano",xrp:"Сеть XRP Ledger (не забудьте тег)",trx:"Сеть Tron (TRC20)"}
+    nets:{btc:"Сеть Bitcoin",eth:"Сеть Ethereum",usdt:"Укажите сеть (TRC20)",doge:"Сеть Dogecoin",ada:"Сеть Cardano",xrp:"Сеть XRP Ledger",trx:"Сеть Tron (TRC20)"}
   },
   fa:{ dir:"rtl", label:"فارسی", title:"صندوق کمک‌های خیریه",
     verseTranslation:"«کیست آن‌که به خدا وام نیکو دهد، تا خداوند آن را برایش چندین برابر بیفزاید؟» — قرآن کریم، سوره بقره، آیه ۲۴۵",
@@ -265,7 +281,7 @@ var T = {
     copy:"کپی", copied:"کپی شد", network:"شبکه",
     placeholder:function(c){return "آدرس ولت "+c+" خود را اینجا وارد کنید";},
     names:{btc:"بیت‌کوین",eth:"اتریوم",usdt:"تتر",doge:"دوج‌کوین",ada:"کاردانو",xrp:"ریپل",trx:"ترون"},
-    nets:{btc:"شبکه Bitcoin",eth:"شبکه Ethereum (ERC-20)",usdt:"شبکه را مشخص کنید (TRC20 / ERC20)",doge:"شبکه Dogecoin",ada:"شبکه Cardano",xrp:"شبکه XRP Ledger (Tag را فراموش نکنید)",trx:"شبکه Tron (TRC20)"}
+    nets:{btc:"شبکه Bitcoin",eth:"شبکه Ethereum",usdt:"شبکه را مشخص کنید (TRC20)",doge:"شبکه Dogecoin",ada:"شبکه Cardano",xrp:"شبکه XRP Ledger",trx:"شبکه Tron (TRC20)"}
   },
   zh:{ dir:"ltr", label:"中文", title:"慈善捐款基金",
     verseTranslation:"\u201C谁愿以善债借真主，真主必为他加倍偿还？\u201D \u2014 《古兰经》黄牛章 2:245",
@@ -279,7 +295,7 @@ var T = {
     copy:"复制", copied:"已复制", network:"网络",
     placeholder:function(c){return "在此输入您的"+c+"钱包地址";},
     names:{btc:"比特币",eth:"以太坊",usdt:"泰达币",doge:"狗狗币",ada:"卡尔达诺",xrp:"瑞波币",trx:"波场"},
-    nets:{btc:"Bitcoin 网络",eth:"Ethereum 网络（ERC-20）",usdt:"请注明网络（TRC20 / ERC20）",doge:"Dogecoin 网络",ada:"Cardano 网络",xrp:"XRP Ledger 网络（请勿忘记 Tag 标签）",trx:"Tron 网络（TRC20）"}
+    nets:{btc:"Bitcoin 网络",eth:"Ethereum 网络",usdt:"请注明网络（TRC20）",doge:"Dogecoin 网络",ada:"Cardano 网络",xrp:"XRP Ledger 网络",trx:"Tron 网络（TRC20）"}
   },
   ja:{ dir:"ltr", label:"日本語", title:"慈善寄付基金",
     verseTranslation:"「アッラーに良い貸付をする者は誰か。彼はそれを幾倍にも増やしてくださる。」\u2014 クルアーン雌牛章 2:245",
@@ -293,7 +309,7 @@ var T = {
     copy:"コピー", copied:"コピーしました", network:"ネットワーク",
     placeholder:function(c){return "ここに"+c+"のウォレットアドレスを入力してください";},
     names:{btc:"ビットコイン",eth:"イーサリアム",usdt:"テザー",doge:"ドージコイン",ada:"カルダノ",xrp:"リップル",trx:"トロン"},
-    nets:{btc:"Bitcoin ネットワーク",eth:"Ethereum ネットワーク（ERC-20）",usdt:"ネットワークを指定してください（TRC20 / ERC20）",doge:"Dogecoin ネットワーク",ada:"Cardano ネットワーク",xrp:"XRP Ledger ネットワーク（タグをお忘れなく）",trx:"Tron ネットワーク（TRC20）"}
+    nets:{btc:"Bitcoin ネットワーク",eth:"Ethereum ネットワーク",usdt:"ネットワークを指定してください（TRC20）",doge:"Dogecoin ネットワーク",ada:"Cardano ネットワーク",xrp:"XRP Ledger",trx:"Tron ネットワーク（TRC20）"}
   }
 };
 
@@ -359,7 +375,7 @@ function setLang(code){
   COINS.forEach(function(c){
     document.getElementById("name-"+c).textContent = t.names[c];
     document.getElementById("net-"+c).textContent = t.nets[c];
-    document.getElementById("addr-"+c).textContent = t.placeholder(t.names[c]);
+    document.getElementById("addr-"+c).textContent = ADDRESSES[c] ? ADDRESSES[c] : t.placeholder(t.names[c]);
     document.getElementById("btn-"+c).textContent = t.copy;
   });
 
